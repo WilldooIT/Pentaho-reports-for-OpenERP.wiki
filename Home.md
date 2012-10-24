@@ -1,1 +1,7 @@
 Welcome to the Pentaho-reports-for-OpenERP wiki!
+
+# Page Links:
+
+* [Some Notes about Dates and Datetimes](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Some-Notes-about-Dates-and-Datetimes)
+
+* [ Thoughts and Feedback](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Thoughts-and-Feedback)
