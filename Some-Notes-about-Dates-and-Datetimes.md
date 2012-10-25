@@ -36,13 +36,13 @@ As explained above, a datetime retrieved by Pentaho from SQL table using a Postg
 
 We have been using a PostgreSQL construct along the lines of the following convert a datetime database value:
 
-> SELECT
+<Pre>
+SELECT
+	((lead.create_date::TIMESTAMP::VARCHAR || ' UTC')::TIMESTAMPTZ AT TIME ZONE COALESCE(${context_tz}, 'AEST')) create_date
 
-> &nbsp;&nbsp;&nbsp;&nbsp;((lead.create_date::TIMESTAMP::VARCHAR || ' UTC')::TIMESTAMPTZ AT TIME ZONE COALESCE(${context_tz}, 'AEST')) create_date
-
-> FROM
-
-> &nbsp;&nbsp;&nbsp;&nbsp;crm_lead lead
+FROM
+	crm_lead lead
+</Pre>
 
 What we are doing:
 
@@ -60,9 +60,10 @@ This would be enough simply for internal data comparisons.  However, operator th
 
 As stated abouve, parameter values are more likely to have been keyed by an operator thinking in local terms.  However, we have already noted that OpenERP will pass a keyed datetime value preconverted to UTC.  So the same construct could be used.
 
-> SELECT
-
-> &nbsp;&nbsp;&nbsp;&nbsp;((${keyed_datetime}::TIMESTAMP::VARCHAR || ' UTC')::TIMESTAMPTZ AT TIME ZONE COALESCE(${context_tz}, 'AEST')) cutoff
+<Pre>
+SELECT
+	((${keyed_datetime}::TIMESTAMP::VARCHAR || ' UTC')::TIMESTAMPTZ AT TIME ZONE COALESCE(${context_tz}, 'AEST')) cutoff
+</Pre>
 
 ### Parameter Date Only Values
 
@@ -70,9 +71,10 @@ Date only values keyed go through no conversion to UTC.  So, we can assume they 
 
 The following assumes a cutoff datetime at midnight of the date keyed, and would include all the data in the date keyed.
 
-> SELECT
-
-> &nbsp;&nbsp;&nbsp;&nbsp;((${keyed_date}::DATE || ' 00:00:00')::TIMESTAMP + '1 day'::INTERVAL) cutoff
+<Pre>
+SELECT
+	((${keyed_date}::DATE || ' 00:00:00')::TIMESTAMP + '1 day'::INTERVAL) cutoff
+</Pre>
 
 * By explicitly typecasting the value as a _**date**_ we remove the potential error of a _**timestamp**_ or _**timestamptz**_ being passed (although it may assume the wrong date in this situation as it did not convert to local time first).
 
@@ -82,47 +84,28 @@ The following assumes a cutoff datetime at midnight of the date keyed, and would
 
 Here is one example.  If you have some suggested improvements, do let us know.
 
-> WITH
+<Pre>
+WITH
+	leadconv AS (SELECT
+		((${ReportDate}::DATE || ' 00:00:00')::TIMESTAMP + '1 day'::INTERVAL) cutoff,
+		(EXTRACT(YEAR FROM ${ReportDate}::DATE) - (CASE WHEN (EXTRACT(MONTH FROM ${ReportDate}::DATE) &lt; 7) THEN 1 ELSE 0 END) || '-07-01 00:00:00')::TIMESTAMP year_start,
+		id,
+		((lead.create_date::TIMESTAMP::VARCHAR || ' UTC')::TIMESTAMPTZ AT TIME ZONE COALESCE(${context_tz}, 'AEST')) create_date
+	FROM
+		crm_lead lead
+		)
 
-> &nbsp;&nbsp;&nbsp;&nbsp;leadconv AS (SELECT
-
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;((${ReportDate}::DATE || ' 00:00:00')::TIMESTAMP + '1 day'::INTERVAL) cutoff,
-
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(EXTRACT(YEAR FROM ${ReportDate}::DATE) - (CASE WHEN (EXTRACT(MONTH FROM ${ReportDate}::DATE) < 7) THEN 1 ELSE 0 END) || '-07-01 00:00:00')::TIMESTAMP year_start,
-
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id,
-
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;((lead.create_date::TIMESTAMP::VARCHAR || ' UTC')::TIMESTAMPTZ AT TIME ZONE COALESCE(${context_tz}, 'AEST')) create_date
-
-> &nbsp;&nbsp;&nbsp;&nbsp;FROM
-
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;crm_lead lead
-
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
-
-> SELECT
-
-> &nbsp;&nbsp;&nbsp;&nbsp;lead.name lead_name,
-
-> &nbsp;&nbsp;&nbsp;&nbsp;lead.planned_revenue revenue,
-
-> &nbsp;&nbsp;&nbsp;&nbsp;lead.probability lead_prob,
-
-> &nbsp;&nbsp;&nbsp;&nbsp;leadconv.create_date create_date
-
-> FROM
-
-> &nbsp;&nbsp;&nbsp;&nbsp;crm_lead lead
-
-> &nbsp;&nbsp;&nbsp;&nbsp;LEFT JOIN leadconv ON (leadconv.id = lead.id)
-
-> WHERE
-
-> &nbsp;&nbsp;&nbsp;&nbsp;lead.type = 'opportunity'
-
-> &nbsp;&nbsp;&nbsp;&nbsp;AND lead.probability > 0
-
-> &nbsp;&nbsp;&nbsp;&nbsp;AND leadconv.create_date < leadconv.cutoff
-
-> &nbsp;&nbsp;&nbsp;&nbsp;AND leadconv.create_date >= leadconv.year_start
-
+SELECT
+	lead.name lead_name,
+	lead.planned_revenue revenue,
+	lead.probability lead_prob,
+	leadconv.create_date create_date
+FROM
+	crm_lead lead
+	LEFT JOIN leadconv ON (leadconv.id = lead.id)
+WHERE
+	lead.type = 'opportunity'
+	AND lead.probability > 0
+	AND leadconv.create_date &lt; leadconv.cutoff
+	AND leadconv.create_date &gt;= leadconv.year_start
+</Pre>
