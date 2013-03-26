@@ -1,0 +1,1 @@
+[Ubuntu Install Notes](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Install-notes-for-Ubuntu-(thanks-to-Enapps))
