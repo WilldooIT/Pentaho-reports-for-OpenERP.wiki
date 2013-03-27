@@ -10,4 +10,4 @@ Welcome to the Pentaho-reports-for-OpenERP wiki!
 
 * [Ubuntu Installation Notes from Enapps](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Install-notes-for-Ubuntu---thanks-to-Enapps)
 
-* [Warning when using object data access method and encrypted reports](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Reports-using-object-data-access-method-and-encrypted-passwords)
+* [Warning when using object data access method and encrypted user passwords](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Reports-using-object-data-access-method-and-encrypted-passwords)
