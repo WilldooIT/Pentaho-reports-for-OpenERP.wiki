@@ -9,3 +9,5 @@ Welcome to the Pentaho-reports-for-OpenERP wiki!
 * [SQL and Displaying Images ](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Displaying-images-for-SQL-Reports)
 
 * [Ubuntu Installation Notes from Enapps](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Install-notes-for-Ubuntu---thanks-to-Enapps)
+
+[Warning when using object data access method and encrypted reports](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Reports-using-object-data-access-method-and-encrypted-passwords)
