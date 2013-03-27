@@ -1,1 +1,0 @@
-[Warning: using object data assess method and encrypted passwords](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Reports-using-object-data-access-method-and-encrypted-passwords)
