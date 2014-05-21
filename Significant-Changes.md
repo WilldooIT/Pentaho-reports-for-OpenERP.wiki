@@ -19,7 +19,7 @@ Example defaults:
 * `"**" + prompt_heading + "..."` - a string expression using another parameter.
 * `today()` - a date function.
 * `date_from + date_offset(days=7)` - a date expression using another parameter and a function.
-* `start_of_month() - date_offset(months=2)` - a date expression using multiple functions.
+* `start_of_month() + date_offset(months=1) - date_offset(days=1)` - a date expression using multiple functions.
 
 ### Scheduler Support for Selection Sets (March 2014)
 
