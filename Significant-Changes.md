@@ -1,4 +1,12 @@
+### Functions added to Selection Sets (April 2014)
 
+Default values for selection sets have been extended to allow for use of expressions and a limited number of functions.  This includes support of default values for multi-selection lists.  Additionally, other parameters can be referenced.
+
+Selection functions currently available can be found on the wiki page [Parameter Set Selection Functions](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Parameter-Set-Selection-Functions)
+
+Example defaults now:
+
+`25`
 
 ### Scheduler Support for Selection Sets (March 2014)
 
