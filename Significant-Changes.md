@@ -1,3 +1,21 @@
+
+
+### Scheduler Support for Selection Sets (March 2014)
+
+The report scheduler can run a report using a previously saved selection set.
+
+### Report Email / Message Scheduler (March 2014)
+
+Willow IT's report email and message scheduler has been tailored and integrated.
+
+This module introduces the ability for reports to be run by the OpenERP scheduler.  The resulting reports can be emailed, messaged, or both to selected users.
+
+### Report Selection Sets (March 2014)
+
+Users with adequate security can now save report selections as a selection set.  All users can access those selection sets through a pull down.
+
+When the user chooses to save report selections, the current selections on the screen are assumed to be the ones needing to be stored.  However, each parameter can be overridden from the presented wizard before saving the selection set.
+
 ### Multi Selection Parameter Support (March 2014)
 
 Multi value selection lists are now supported.  These work on the report wizard screen as an OpenERP many2many widget.  The values are passed to the report as a list.
