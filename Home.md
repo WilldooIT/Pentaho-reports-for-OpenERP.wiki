@@ -6,7 +6,9 @@ Welcome to the Pentaho-reports-for-OpenERP wiki!
 
 * [Some Notes about Dates and Datetimes](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Some-Notes-about-Dates-and-Datetimes)
 
-* [ Thoughts and Feedback](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Thoughts-and-Feedback)
+* [Parameter Set Selection Functions](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Parameter-Set-Selection-Functions)
+
+* [Thoughts and Feedback](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Thoughts-and-Feedback)
 
 * [SQL and Displaying Images ](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Displaying-images-for-SQL-Reports)
 
