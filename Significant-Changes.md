@@ -4,9 +4,16 @@ Default values for selection sets have been extended to allow for use of express
 
 Selection functions currently available can be found on the wiki page [Parameter Set Selection Functions](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Parameter-Set-Selection-Functions)
 
-Example defaults now:
-
-`25`
+Example defaults:
+* `25` - a fixed integer value.
+* `"Victoria"` - a fixed string value.
+* `["Vic","Tas","NSW"]` - three string values for a multi-selection.
+* `date_from` - the value of another parameter.
+* `num_days * 7` - a numeric expression using another parameter.
+* `"**" + prompt_heading + "..."` - a string expression using another parameter.
+* `today()` - a date function.
+* `date_from + date_offset(days=7)` - a date expression using another parameter and a function.
+* `start_of_month() - date_offset(months=2)` - a date expression using multiple functions.
 
 ### Scheduler Support for Selection Sets (March 2014)
 
