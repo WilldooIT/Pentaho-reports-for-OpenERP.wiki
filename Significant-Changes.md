@@ -1,3 +1,9 @@
+### Selection Sets as Default (May 2014)
+
+A selection set can be nominated as the default to display for selected users, or for selected security groups.
+
+User defaults take precedent of group defaults.  If more than one default is set for the user, then one will be chosen randomly.
+
 ### Functions added to Selection Sets (April 2014)
 
 Default values for selection sets have been extended to allow for use of expressions and a limited number of functions.  This includes support of default values for multi-selection lists.  Additionally, other parameters can be referenced.
