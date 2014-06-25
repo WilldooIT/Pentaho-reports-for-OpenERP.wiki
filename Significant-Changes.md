@@ -1,3 +1,7 @@
+### Odoo Version 8.0 Upgrade
+
+Upgrade and test for version 8.0.
+
 ### Selection Sets as Default (May 2014)
 
 A selection set can be nominated as the default to display for selected users, or for selected security groups.
