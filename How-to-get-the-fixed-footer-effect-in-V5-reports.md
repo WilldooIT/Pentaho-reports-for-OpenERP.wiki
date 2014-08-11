@@ -17,4 +17,10 @@ Inside of the outer band, add another band (the inner band), and set the followi
 * Dynamic-height: False
 * v-align-in-band: Bottom
 
+On the page itself, set the following properties:
+* pagebreak-after: true
+* avoid-pagebreak: True
+
+
 You should now find that when you render your report, it will have the desired effect.
+
