@@ -12,6 +12,8 @@ Welcome to the Pentaho-reports-for-OpenERP wiki!
 
 * [SQL and Displaying Images ](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Displaying-images-for-SQL-Reports)
 
+* [Getting a fixed footer in V5 of the report renderer](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/How-to-get-the-fixed-footer-effect-in-V5-reports)
+
 * [Ubuntu Installation Notes from Enapps](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Install-notes-for-Ubuntu---thanks-to-Enapps)
 
 * [Warning when using object data access method and encrypted user passwords](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Reports-using-object-data-access-method-and-encrypted-passwords)
