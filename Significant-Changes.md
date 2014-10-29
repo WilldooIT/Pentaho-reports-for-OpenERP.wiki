@@ -1,4 +1,8 @@
-### Odoo Version 8.0 Upgrade
+### Pentaho Version 5.2 (October 2014)
+
+Rebuilt war file put on on Willow website to support Pentaho version 5.2.  No Changes to openerp addon.
+
+### Odoo Version 8.0 Upgrade (June 2014)
 
 Upgrade and test for version 8.0.
 
