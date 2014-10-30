@@ -1,6 +1,14 @@
+### Support For Excel 2007 Format (October 2014)
+
+Support for Excel 2007 file formats (xlsx) requires updating "pentaho-reports" from within Odoo.  It also requires that you are running a new deployment of the war file.
+
+If you are happy to use Pentaho 5.2 as the reporting engine, then you can grab and deploy the pre-built war file from the Willow website.
+
+If, however, you wish to continue using Pentaho 5.0 or Pentaho 3.9 reporting engines (theoretically not necessary, not even for OpenERP 6.1) then you will need to grab the latest from the java_server part of the project, and re-build your own war file.
+
 ### Pentaho Version 5.2 (October 2014)
 
-Rebuilt war file put on on Willow website to support Pentaho version 5.2.  No Changes to openerp addon.
+Rebuilt war file put on on Willow website to support Pentaho version 5.2.  No Changes to Odoo (OpenERP) addon.
 
 ### Odoo Version 8.0 Upgrade (June 2014)
 
