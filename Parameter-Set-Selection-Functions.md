@@ -1,6 +1,7 @@
 # Functions Available
 The following are a list of currently available functions for use in report selections.
 
+* `current_user()` returns _**integer**_ - The user id of the user running the report.
 * `now()` returns _**datetime**_ - The localised date and time based on the user's timezone.
 * `today()` returns _**date**_ - The localised date base on the user's timezone.
 * `start_of_month()` returns _**date**_ - The first day of the current month.
