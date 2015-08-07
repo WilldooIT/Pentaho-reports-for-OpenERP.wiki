@@ -1,3 +1,21 @@
+### Remove Creation of Duplicate "Pentaho User" (August 2015)
+
+To run object reports, Pentaho logs in as the current user, and therefore applies that user's security to all object based queries.
+
+Since the introduction of version 8, a significant number of issues has arisen, concurrent user access issues in particular, and to work around this, the user was "duplicated" and that duplicate user was accessed to run reports.
+
+This introduced so many complications, and slowed the reporting down, and has caused large numbers of headaches.
+
+The latest code dispenses with this, but introduces one known limitation - systems with encrypted passwords (the default for new Odoo installations) will not work as the password cannot be retrieved for use by Pentaho.
+
+We are looking in to a way to get this to work.
+
+I suspect something else may come to bite us on this - there are other processes which may touch the main record (for example, during emailing), and this may cause concurrency issues, but we will have to address them as they arise.
+
+### Pentaho Version 5.4 (August 2015)
+
+Rebuilt war file and put on Willow website to support Pentaho version 5.4.  No Changes to Odoo addon.
+
 ### Support For Excel 2007 Format (October 2014)
 
 Support for Excel 2007 file formats (xlsx) requires updating "pentaho-reports" from within Odoo.  It also requires that you are running a new deployment of the war file.
@@ -8,7 +26,7 @@ If, however, you wish to continue using Pentaho 5.0 or Pentaho 3.9 reporting eng
 
 ### Pentaho Version 5.2 (October 2014)
 
-Rebuilt war file put on on Willow website to support Pentaho version 5.2.  No Changes to Odoo (OpenERP) addon.
+Rebuilt war file and put on Willow website to support Pentaho version 5.2.  No Changes to Odoo (OpenERP) addon.
 
 ### Odoo Version 8.0 Upgrade (June 2014)
 
