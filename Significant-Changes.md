@@ -1,3 +1,9 @@
+### Support Added for Object Reports with Encrypted Passwords (September 2015)
+
+A new module has been created which allows for a temporary password / token to be generated when reports are run.  This will allow object based reports to log in with the temporary password, and therefore by-passes the need to worry about whether passwords are encrypted or not.
+
+The code is only called if the pentaho_reports_auth_crypt module is installed.  This module will not automatically retro-install, but should auto install if pentaho_reports and auth_crypt are both installed on any new set ups.
+
 ### Remove Creation of Duplicate "Pentaho User" (August 2015)
 
 To run object reports, Pentaho logs in as the current user, and therefore applies that user's security to all object based queries.
