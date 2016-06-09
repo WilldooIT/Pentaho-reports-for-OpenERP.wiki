@@ -1,0 +1,1 @@
+https://github.com/WillowIT/Pentaho-reports-for-OpenERP/issues/235
