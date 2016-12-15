@@ -1,5 +1,7 @@
 Welcome to the Pentaho-reports-for-OpenERP wiki!
 
+New Wiki now at [New Wiki](https://github.com/WilldooIT/Pentaho-Odoo/wiki)
+
 # Page Links:
 
 * [Significant Changes](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Significant-Changes)
@@ -7,8 +9,6 @@ Welcome to the Pentaho-reports-for-OpenERP wiki!
 * [Some Notes about Dates and Datetimes](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Some-Notes-about-Dates-and-Datetimes)
 
 * [Parameter Set Selection Functions](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Parameter-Set-Selection-Functions)
-
-* [Thoughts and Feedback](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Thoughts-and-Feedback)
 
 * [SQL and Displaying Images ](https://github.com/WillowIT/Pentaho-reports-for-OpenERP/wiki/Displaying-images-for-SQL-Reports)
 
